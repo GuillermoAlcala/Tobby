@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
-
+import SwiftData
 @main
 struct TobbyApp: App {
     var body: some Scene {
         WindowGroup {
-            Home()
+            TabsView()
+                
         }
+        .modelContainer(for: ModelRowDog.self)
     }
 }

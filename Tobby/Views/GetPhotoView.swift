@@ -9,7 +9,20 @@ import SwiftUI
 
 struct GetPhotoView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack{
+            VStack{
+                
+            }
+            .toolbar{
+                ToolbarItem(placement: .topBarTrailing){
+                    DismissButtons()
+                }
+            }
+            .navigationTitle("Photo Details")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+            .CustomOverlay(title: "Let's start!", icon: "camera",
+                           description: "Take or upload your photo")
     }
 }
 

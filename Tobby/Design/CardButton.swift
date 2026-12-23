@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - MODEL
 
-struct RowDog: Identifiable {
+struct RowDog: Identifiable,Hashable {
     var id = UUID()
     let name: String
     let breed: String

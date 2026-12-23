@@ -8,8 +8,18 @@
 import SwiftUI
 
 struct TabsView: View {
+    @AppStorage("isDark") private var isDark: Bool = false
+    @State private var options: Options = .home
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        TabView(selection: $options) {
+            ForEach(Options.allCases) { items in
+                Tab(items.rawValue, systemImage: items.icons, value: items) {
+                    items.Destinations
+                }
+            }
+        }
+        .preferredColorScheme(isDark ? .dark : .light)
     }
 }
 

@@ -9,7 +9,15 @@ import SwiftUI
 
 struct MedicalView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack{
+            VStack{
+                
+            }
+        .navigationTitle("Medical")
+        }//NavStack
+        .CustomOverlay(title: "No data found",
+                       icon: "heart.text.clipboard",
+                       description: "There aren't medical records yet")
     }
 }
 
