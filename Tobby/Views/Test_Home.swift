@@ -7,6 +7,8 @@
 
 import SwiftUI
 import SwiftData
+import _PhotosUI_SwiftUI
+
 
 struct Test_Home: View {
     
@@ -14,13 +16,21 @@ struct Test_Home: View {
     @Query(sort: \ModelRowDog.name,order: .reverse) private var dataDog: [ModelRowDog]
     @Environment(\.modelContext) private var modelContext
     
+    
+    
     let RowTobbyButtons = [
-        CustomButtons(title: "Add Pet ", icon: "camera", color: .indigo)] // se usa para mostrar el botón en el toolbar.
+        CustomButtons(title: "Take a photo", icon: "camera", color: .indigo, action: .takePhoto),
+        CustomButtons(title: "Upload photo", icon: "square.and.arrow.up", color:.pink, action: .uploadPhoto)
+    ] // se usa para mostrar el botón en el toolbar.
+    
     
     @State private var isPresented: Bool = false
     @State private var dogs = [
         RowDog(name: "Tobby", breed: "Chihuahua", birthDate: .now, sex: "Macho", weight: 1.5, size: "Pequeño", color: "Café")
     ]
+    @State private var isButtonSelected: DestinationsButtonsEnum?
+    @State private var selectedPhoto: PhotosPickerItem?
+    @State private var selectedImage: UIImage? // Aquí guardarás la imagen
 
     var body: some View {
         NavigationStack {
@@ -54,8 +64,8 @@ struct Test_Home: View {
                                      icon: rows.icon,
                                      color: rows.color,
                                      action: {
-                            isPresented = true
-                            
+                            // se agrega la conexión para los botones controlados mediante un enum
+                            isButtonSelected = rows.action
                         })
                         
                     }
@@ -63,10 +73,14 @@ struct Test_Home: View {
             })
         }
             .overlay(content: {ContentUnavailable})
-            .sheet(isPresented: $isPresented){
-                GetPhotoView()
+//            .sheet(isPresented: $isPresented){
+//                GetPhotoView()
+//                    .presentationDetents([.medium])
+//                
+//            }
+            .sheet(item: $isButtonSelected){ item in
+                item.ToolbarDestinations
                     .presentationDetents([.medium])
-                
             }
     }
 
